@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page behave sensibly on different screen sizes -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wacky Wizardz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    SCRIPT LOAD ORDER MATTERS.
+    The browser runs these files top to bottom, one after another.
+    A file can only use things that were defined in files ABOVE it
+    (when it uses them right away, while loading).
+
+    1. p5.js itself always comes first — every other file uses it.
+    2. (later) data files, then classes, then systems.
+    3. sketch.js always comes LAST, because setup()/draw() glue
+       everything else together.
+  -->
+  <!-- 1. The p5.js library -->
+  <script src="lib/p5.min.js"></script>
+  <!-- 1b. p5.sound: music and sound effects (loadSound etc.). It's the
+       version made for p5.js 2.x, loaded from the internet (jsDelivr), so
+       sound needs an internet connection; without it the game still runs,
+       just silently. It must come right after p5.js. -->
+  <script src="https://cdn.jsdelivr.net/npm/p5.sound@0.4.2/dist/p5.sound.min.js"></script>
+
+  <!-- 2. Data files (settings and numbers you can tune) -->
+  <script src="data/config.js"></script>
+  <script src="data/assets.js"></script>
+  <script src="data/elements.js"></script>
+  <script src="data/modifiers.js"></script>
+  <script src="data/enemies.js"></script>
+  <script src="data/waves.js"></script>
+  <script src="data/drops.js"></script>
+  <script src="data/tutorial.js"></script>
+  <script src="data/templates.js"></script>
+
+  <!-- 3. Core helpers and base classes -->
+  <script src="core/GameScreen.js"></script>
+  <script src="core/Entity.js"></script>
+  <script src="core/DrawUtils.js"></script>
+
+  <!-- 4. Things in the world (must come AFTER Entity.js, because
+          "class Player extends Entity" needs Entity to exist already) -->
+  <script src="entities/Player.js"></script>
+  <script src="entities/Projectile.js"></script>
+  <script src="entities/Clone.js"></script>
+  <script src="entities/Enemy.js"></script>
+  <script src="entities/Arrow.js"></script>
+  <script src="entities/Pickup.js"></script>
+  <script src="entities/Effects.js"></script>
+
+  <!-- 5. Spell system -->
+  <script src="spells/BookArt.js"></script>
+  <script src="spells/DrawingCanvas.js"></script>
+  <script src="spells/PRecognizer.js"></script>
+  <script src="spells/SymbolRecognizer.js"></script>
+  <script src="spells/SpellBuilder.js"></script>
+  <script src="spells/SpellCaster.js"></script>
+  <script src="spells/SpellBook.js"></script>
+  <script src="spells/TemplateRecorder.js"></script>
+
+  <!-- 6. Systems -->
+  <script src="systems/InputManager.js"></script>
+  <script src="systems/Renderer.js"></script>
+  <script src="systems/HUD.js"></script>
+  <script src="systems/Combat.js"></script>
+  <script src="systems/WaveManager.js"></script>
+  <script src="systems/Tutorial.js"></script>
+  <script src="systems/SoundManager.js"></script>
+  <script src="systems/MovementMap.js"></script>
+  <script src="systems/Mushrooms.js"></script>
+  <script src="systems/FlowField.js"></script>
+  <script src="systems/GameMap.js"></script>
+  <script src="systems/Camera.js"></script>
+
+  <!-- 7. The game world and its rules -->
+  <script src="Game.js"></script>
+
+  <!-- LAST: the main sketch that ties everything together -->
+  <script src="sketch.js"></script>
+</body>
+</html>

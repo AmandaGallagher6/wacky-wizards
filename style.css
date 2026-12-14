@@ -1,0 +1,14 @@
+/* Remove the browser's default white border around the page,
+   and stop scrollbars from appearing. */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000; /* black shows around the game area (the "letterbox") */
+}
+
+/* p5 creates a <canvas> element. "display: block" removes a small
+   gap browsers add underneath canvases by default. */
+canvas {
+  display: block;
+}
